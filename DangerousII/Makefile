@@ -7,6 +7,9 @@
 #   make run        the tape in FBZX
 #   make test       every tests/*.txt script on the headless Spectrum, 48K and 128K
 #   make check      the tape loaded through the real 48K and 128K ROMs
+#   make shots      the manuals' screenshots again (docs/shots.txt -> docs/img/)
+#   make manual     the manuals, English and Greek, as PDFs
+#   make video      build/video/airport.mp4: two minutes of play, with the 128K's sound
 #   make clean
 
 RASM ?= rasm
@@ -111,7 +114,28 @@ check: $(B)/rd.tap
 		if [ $$r = 2 ]; then echo "    skipped (no emulator or ROM)"; \
 		elif [ $$r != 0 ]; then exit 1; fi; done
 
+# The manuals' screenshots, in English and Greek (tools/shots.py, from docs/shots.txt).
+shots: $(B)/rd.bin
+	$(PY) tools/shots.py
+
+# The manuals, English and Greek, as PDFs (the first game's ../tools/mkmanual.py; needs: pip
+# install markdown fpdf2).
+manual: manual.pdf manual_gr.pdf
+
+manual.pdf manual_gr.pdf: %.pdf: %.md $(T)/mkmanual.py $(wildcard docs/img/*.png docs/img/*/*.png)
+	$(PY) $(T)/mkmanual.py $< $@
+
+# Two minutes of play (videos/airport.txt): the airport with everyone about, then the ship. On a
+# 128K, with the AY's sound; Lakis answered and things jumped like a player would.
+video: $(B)/video/airport.mp4
+
+$(B)/video/%.mp4: videos/%.txt $(B)/rd.bin $(T)/zxrun.py
+	mkdir -p $(B)/video
+	$(PY) $(T)/zxrun.py $(B)/rd.bin --sym $(B)/rd.sym --model 128 --script $< \
+	    --out $(B)/shots/video --autophone --autododge --seconds 120 \
+	    --wav $(B)/video/$*.wav --video $@
+
 clean:
 	rm -rf $(B)
 
-.PHONY: all art run test check clean
+.PHONY: all art run test check shots manual video clean

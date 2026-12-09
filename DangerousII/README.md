@@ -29,6 +29,12 @@ Other targets:
 | `make check` | Loads the tape through the real ROMs |
 | `make art` | Redraws `assets/gfx/*.png` from `tools/zxart.py` |
 | `make run` | Plays the tape in FBZX |
+| `make shots` | Takes the manuals' screenshots again, in English and Greek (`docs/shots.txt`) |
+| `make manual` | Builds `manual.pdf` and `manual_gr.pdf` from the Markdown |
+| `make video` | Records `build/video/airport.mp4`: two minutes of play, on a 128K with its sound |
+
+The player's manuals are [manual.md](manual.md) (English) and [manual_gr.md](manual_gr.md)
+(Greek), with PDFs.
 
 ## Controls
 

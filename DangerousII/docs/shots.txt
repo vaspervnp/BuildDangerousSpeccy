@@ -1,0 +1,135 @@
+; The manuals' screenshots: tools/shots.py (make shots) takes each of them in English and in
+; Greek, into docs/img/en and docs/img/gr.
+;   = <name> [<building> [<start room> <x> <y>]]
+; then a script for ../tools/zxrun.py, and the screenshot is taken at the end of it. A new game
+; each time, at that stop and place. Everybody's switched off at first: "on <who>" before
+; "begin", which starts the game and skips the opening scene. The places are the Spectrum's
+; (the CPC's, narrowed: tools/narrow.py).
+
+= title
+run 5
+
+= intro airport
+run 1 fire
+run 235
+
+= postcard airport
+begin
+goto 0 6 20 right
+run 1 fire
+until pl_state 0 - 300
+goto 0 12 20 right
+goto 0 19 13 up
+goto 0 6 13 left
+run 1 fire
+until pl_state 0 - 300
+run 1 mark
+run 45
+
+= caught airport 0 4 20
+on tasha
+begin
+poke hint_count 3
+poke ts_room 0
+poke ts_seen 1
+poke ts_arrive 2
+pokew ts_timer 9000
+goto 0 6 20 right
+run 60
+run 1 fire
+until pl_state 0 - 300
+run 25
+
+= gag ship 2 23 18
+begin
+run 5
+run 1 fire
+run 30
+
+= lakis hotel 0 8 20
+on calls
+poke hint_count 3
+begin
+poke lakis_hurt 3
+poke call_count 1
+pokew bld_calls 1
+until pl_state 3 - 200
+until call_state 3 - 400
+run 10
+
+= selfie airport 1 11 20
+on nephew
+begin
+poke hint_count 3
+until pl_state 4 right 600
+run 60
+
+= funteam airport 1 12 13
+on workers
+begin
+run 1
+until pj_on 1 - 400
+run 4
+run 9 down
+
+= siesta ship 4 12 20
+on workers
+on tasha
+begin
+poke siestas_enabled 2
+poke ts_room 4
+poke ts_seen 1
+poke ts_arrive 2
+pokew ts_timer 9000
+run 30
+pokew siesta_timer 2
+run 45
+
+= barrel ship 0 26 20
+on rolls
+begin
+run 5
+poke roll_seen 1
+pokew rnd_seed 21845
+pokew roll_timer 1
+run 5
+until pj_on 1 down 60
+until pj_x 20 down 200
+run 10 up
+
+= conga hotel 0 22 20
+on conga
+begin
+pokew cg_timer 1
+until cg_on 2 - 100
+until pl_state 5 - 400
+run 22
+
+= cursed tomb 0 20 13
+on curse
+begin
+run 5
+run 1 fire
+until pl_state 0 - 300
+run 45
+
+= skis ski 2 16 20
+on skis
+begin
+pokew cg_timer 1
+until cg_on 2 - 100
+until cg_x 10 - 200
+run 8 up
+
+= cork volcano 7 25 13
+begin
+poke hint_count 3
+run 5
+run 1 fire
+until pl_state 0 - 300
+poke bld_signed 7
+run 1 mark
+run 30
+poke lava_hot 0
+goto 7 22 13 left
+run 10

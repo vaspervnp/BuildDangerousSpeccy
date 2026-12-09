@@ -1,0 +1,181 @@
+; Video: the first stop, Lower Nowhere Airport, as the player sees it - the title, the
+; welcome drink and Tasha's condition, all eight traps, Lakis's calls (answered with Fire about
+; a second after he asks: --autophone), Bambis, the fun team, Tasha's flip-flops, out through
+; the door, the results and on to the Unsinkable II (cut at two minutes). The routes are
+; tests/route_airport.txt's and tests/route_ship.txt's (tools/route.py), with every distraction
+; left on. Recorded on a 128K (the AY's sound) by `make video`.
+run 150                         ; the title screen
+run 1 fire                      ; title: start
+run 3
+until game_state 0 - 3000       ; the welcome drink; Thanos goes in
+run 1                           ; let go of Fire (a trap may be in reach already)
+goto 0 6 20 right 3000
+until pl_state 0 - 2000         ; not on the phone or in a selfie
+run 1 fire                      ; electric at 8,20
+until pl_state 0 - 2000
+goto 0 12 20 right 3000
+goto 0 19 13 up 3000
+goto 0 6 13 left 3000
+until pl_state 0 - 2000         ; not on the phone or in a selfie
+run 1 fire                      ; squash at 5,11
+until pl_state 0 - 2000
+until pl_state 0 - 2000         ; not on the phone or in a selfie
+run 1 mark                      ; sign off ap_checkin
+goto 1 5 13 right 3000
+goto 1 12 20 down 3000
+goto 1 17 20 right 3000
+until pl_state 0 - 2000         ; not on the phone or in a selfie
+run 1 fire                      ; poison at 19,21
+until pl_state 0 - 2000
+goto 1 12 20 left 3000
+goto 1 5 13 up 3000
+goto 1 26 13 right 3000
+until pl_state 0 - 2000         ; not on the phone or in a selfie
+run 1 fire                      ; alibi at 28,14
+until pl_state 0 - 2000
+until pl_state 0 - 2000         ; not on the phone or in a selfie
+run 1 mark                      ; sign off ap_duty
+goto 1 17 13 left 3000
+goto 1 24 6 up 3000
+goto 1 28 6 right 3000
+goto 3 19 20 up 3000
+goto 3 14 20 left 3000
+until pl_state 0 - 2000         ; not on the phone or in a selfie
+run 1 fire                      ; ice at 13,17
+until pl_state 0 - 2000
+goto 2 29 20 left 3000
+until pl_state 0 - 2000         ; not on the phone or in a selfie
+run 1 fire                      ; bite at 28,20
+until pl_state 0 - 2000
+goto 2 17 20 left 3000
+goto 2 20 17 up 3000
+until pl_state 0 - 2000         ; not on the phone or in a selfie
+run 1 fire                      ; electric at 22,13
+until pl_state 0 - 2000
+until pl_state 0 - 2000         ; not on the phone or in a selfie
+run 1 mark                      ; sign off ap_customs
+goto 2 24 13 up 3000
+goto 3 22 13 right 3000
+goto 3 15 6 up 3000
+goto 3 24 6 right 3000
+until pl_state 0 - 2000         ; not on the phone or in a selfie
+run 1 fire                      ; suck at 26,7
+until pl_state 0 - 2000
+until pl_state 0 - 2000         ; not on the phone or in a selfie
+run 1 mark                      ; sign off ap_gate
+goto 3 15 6 left 3000
+goto 3 22 13 down 3000
+goto 3 29 13 right 3000
+goto 3 22 20 down 3000
+goto 3 19 20 left 3000
+goto 1 28 6 down 3000
+goto 1 24 6 left 3000
+goto 1 17 13 down 3000
+goto 0 19 13 left 3000
+goto 0 12 20 down 3000
+goto 0 1 20 left 3000
+run 1
+run 1 up                        ; out through the door
+until game_state 1 - 3000       ; outro, then the results
+run 250                         ; the results
+run 1 fire                      ; press Fire: on to the next stop
+run 3
+until game_state 0 - 3000       ; the welcome drink; Thanos goes in
+run 1                           ; let go of Fire (a trap may be in reach already)
+goto 0 17 20 right 3000
+goto 0 24 13 up 3000
+goto 1 8 13 right 3000
+until pl_state 0 - 2000         ; not on the phone or in a selfie
+run 1 fire                      ; squash at 10,12
+until pl_state 0 - 2000
+goto 1 5 13 left 3000
+goto 1 5 16 down 3000
+goto 1 23 20 right 3000
+until pl_state 0 - 2000         ; not on the phone or in a selfie
+run 1 fire                      ; electric at 25,19
+until pl_state 0 - 2000
+until pl_state 0 - 2000         ; not on the phone or in a selfie
+run 1 mark                      ; sign off sh_engine
+goto 2 19 20 right 3000
+goto 2 21 18 up 3000
+goto 2 23 18 right 3000
+until pl_state 0 - 2000         ; not on the phone or in a selfie
+run 1 fire                      ; cut at 25,19
+until pl_state 0 - 2000
+goto 2 21 18 left 3000
+goto 2 19 20 down 3000
+goto 2 17 20 left 3000
+goto 2 10 13 up 3000
+goto 2 2 13 left 3000
+goto 2 9 6 up 3000
+goto 2 26 6 right 3000
+until pl_state 0 - 2000         ; not on the phone or in a selfie
+run 1 fire                      ; bite at 28,6
+until pl_state 0 - 2000
+until pl_state 0 - 2000         ; not on the phone or in a selfie
+run 1 mark                      ; sign off sh_theatre
+goto 5 17 20 up 3000
+goto 5 12 20 left 3000
+until pl_state 0 - 2000         ; not on the phone or in a selfie
+run 1 fire                      ; poison at 11,20
+until pl_state 0 - 2000
+goto 5 20 20 right 3000
+goto 5 27 13 up 3000
+goto 5 22 13 left 3000
+until pl_state 0 - 2000         ; not on the phone or in a selfie
+run 1 fire                      ; head at 21,12
+until pl_state 0 - 2000
+until pl_state 0 - 2000         ; not on the phone or in a selfie
+run 1 mark                      ; sign off sh_bar
+goto 5 17 13 left 3000
+goto 5 10 6 up 3000
+goto 4 28 6 left 3000
+until pl_state 0 - 2000         ; not on the phone or in a selfie
+run 1 fire                      ; catapult at 27,7
+until pl_state 0 - 2000
+goto 4 21 13 left 3000
+goto 4 18 16 down 3000
+goto 4 16 16 left 3000
+until pl_state 0 - 2000         ; not on the phone or in a selfie
+run 1 fire                      ; alibi at 15,17
+until pl_state 0 - 2000
+goto 4 9 16 left 3000
+goto 4 6 13 up 3000
+goto 4 3 13 left 3000
+until pl_state 0 - 2000         ; not on the phone or in a selfie
+run 1 fire                      ; fire at 2,14
+until pl_state 0 - 2000
+until pl_state 0 - 2000         ; not on the phone or in a selfie
+run 1 mark                      ; sign off sh_pool
+goto 3 3 13 left 3000
+until pl_state 0 - 2000         ; not on the phone or in a selfie
+run 1 fire                      ; impale at 2,14
+until pl_state 0 - 2000
+goto 3 5 13 right 3000
+goto 3 12 20 down 3000
+goto 3 14 20 right 3000
+until pl_state 0 - 2000         ; not on the phone or in a selfie
+run 1 fire                      ; ice at 16,17
+until pl_state 0 - 2000
+until pl_state 0 - 2000         ; not on the phone or in a selfie
+run 1 mark                      ; sign off sh_bridge
+goto 3 22 20 right 3000
+goto 0 13 6 down 3000
+goto 0 24 6 right 3000
+until pl_state 0 - 2000         ; not on the phone or in a selfie
+run 1 fire                      ; suck at 26,7
+until pl_state 0 - 2000
+goto 0 6 6 left 3000
+goto 0 13 13 down 3000
+goto 0 6 13 left 3000
+until pl_state 0 - 2000         ; not on the phone or in a selfie
+run 1 fire                      ; drown at 5,11
+until pl_state 0 - 2000
+until pl_state 0 - 2000         ; not on the phone or in a selfie
+run 1 mark                      ; sign off sh_cabins
+goto 0 24 13 right 3000
+goto 0 17 20 down 3000
+goto 0 1 20 left 3000
+run 1
+run 1 up                        ; out through the door
+until game_state 1 - 3000       ; outro, then the results
