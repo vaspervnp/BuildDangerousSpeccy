@@ -1,0 +1,98 @@
+; The Pharaoh's Tomb: the old traps, and the curse (curse.asm).
+poke calls_enabled 0
+poke nephew_enabled 0
+poke workers_enabled 0
+poke tasha_enabled 0
+poke siestas_enabled 0
+pokew campaign_single+1 bld_tomb
+pokew boot_campaign campaign_single
+run 5
+run 1 fire                      ; title: start
+run 260
+shot tomb_intro
+run 1 fire
+until game_state 0 - 1500
+run 2
+expect curse_on 0
+print curse_timer 2             ; (running already)
+
+; --- an old trap: feels like one, but only says so
+poke pl_x 21
+poke pl_y 13
+run 10
+expect sense_on 1
+expect hint_row 0
+shot old
+run 1 fire
+expect pl_state 1
+run 80
+shot old_read
+run 100
+shot old_small
+until pl_state 0 - 200
+expect energy 16
+expect miss_tally 0
+expect alibi 0
+expect curse_on 1               ; cursed be whoever reads it
+run 30
+shot cursed
+expect sense_on 0
+run 25 left                     ; left is right
+expect pl_x 26
+run 25 right
+expect pl_x 21
+goto 1 0 13 left ; through to the next room, still cursed
+expect bld_attr 67
+pokew curse_timer 1
+run 2
+expect curse_on 0
+expect bld_attr 70
+run 20
+shot curse_over
+run 25 right                    ; right again
+expect pl_x 5
+
+; --- and when its time comes
+pokew curse_timer 1
+run 2
+expect curse_on 1
+run 10 left
+expect pl_x 7
+run 1 fire                      ; nothing here to set off
+expect pl_state 0
+
+; --- the room's own traps are what count: a postcard from a room with only old ones left
+goto 0 30 13 right
+run 2
+poke bld_tomb_0+5 1
+poke bld_tomb_0+9 1
+poke bld_tomb_0+13 0
+run 1 mark
+run 2
+expect miss_tally 0
+expect curse_on 1
+
+; --- out of the tomb, out of the curse; in Greek
+poke lang 1
+poke pl_state 2
+run 2
+expect game_state 3
+expect curse_on 0
+expect bld_attr 70
+until game_state 1 - 1500
+run 1 fire
+run 320                         ; Monday morning takes its time
+run 1 fire
+run 5
+run 1 fire
+run 260
+shot tomb_intro_gr
+run 1 fire
+until game_state 0 - 1500
+poke pl_x 20
+poke pl_y 13
+run 10
+run 1 fire
+until pl_state 0 - 300
+run 40
+shot cursed_gr

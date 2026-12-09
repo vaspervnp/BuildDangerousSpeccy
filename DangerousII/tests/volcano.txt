@@ -1,0 +1,104 @@
+; The Grand Volcano: lava (player.asm), earthquakes (roll.asm), the envelope (phone.asm), and
+; the cork (finale.asm), which waits for the last postcard.
+poke nephew_enabled 0
+poke workers_enabled 0
+poke tasha_enabled 0
+poke siestas_enabled 0
+poke conga_enabled 0
+pokew campaign_single+1 bld_volcano
+pokew boot_campaign campaign_single
+run 5
+run 1 fire                      ; title: start
+run 240
+shot volcano_intro
+run 1 fire
+until game_state 0 - 1500
+pokew roll_timer 9000
+expect call_count 5             ; Lakis will ask about the envelope
+pokew bld_calls 1
+until pl_state 3 - 200
+until call_state 3 - 400
+shot volcano_envelope
+poke call_choice 1
+run 1 fire
+until pl_state 0 - 1000
+pokew bld_calls+2 0
+poke energy 16
+
+; --- lava: in and out of it, half a hat a hop
+poke pl_x 21
+poke pl_y 13
+run 6
+expect energy 16
+run 12 right
+shot lava
+until energy 15 right 60
+until pl_jump 0 right 100
+run 20
+expect energy 15
+expect pl_jump 0
+; over it, with a jump
+poke pl_x 21
+run 6
+run 8 up+right
+until pl_jump 0 right 100
+run 10
+expect energy 15
+; standing in it
+poke pl_x 24
+run 2
+until energy 13 - 200
+poke pl_x 16
+poke pl_y 13
+poke energy 16
+run 40
+
+; --- an earthquake
+poke pl_x 4
+poke pl_y 20
+run 10
+pokew roll_timer 1
+run 30
+expect roll_seen 1
+shot quake
+until pj_on 1 - 60
+expect pj_gfx 56
+run 12
+shot quake_rock
+poke pj_on 0
+poke energy 16
+until roll_dir 0 - 300
+pokew roll_timer 9000
+
+; --- the cork: not yet
+poke cur_exits+1 7              ; (the next room to the right is the crater)
+poke pl_x 30
+poke pl_y 13
+run 10 right
+expect cur_room 7
+poke lava_hot 0
+poke pl_x 13
+poke pl_y 12
+run 10
+expect sense_on 1
+shot cork
+run 1 fire
+run 2
+expect pl_state 0
+run 20
+shot cork_later
+; --- the last postcard
+poke bld_signed 7
+poke *room_hazards+8 1
+run 1 mark
+run 30
+expect bld_signed 8
+shot cork_now
+run 1 fire
+run 2
+expect pl_state 1
+until vig_row 7 - 300
+shot cork_pop
+until game_state 3 - 300
+expect fin_step 1
+expect outcome 0

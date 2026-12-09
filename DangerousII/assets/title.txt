@@ -1,0 +1,17 @@
+; Title screen logo (rows 0-12 of the screen; tools/zxgfx.py tilemap).
+;   T deckchair canvas, I the sea, Z barrier stripes. Thanos stands on the water at both
+;   ends (sprites, campaign.asm title_show); DANGEROUS goes between the two rows of
+;   barrier in double-size letters.
+   *       *     o        *     
+    TTT  TTTT T     TT  T  T    
+    T  T T    T    T  T T  T    
+    T  T T    T    T  T  TT     
+    TTT  TTT  T    TTTT  TT     
+    T T  T    T    T  T  TT     
+    T  T T    T    T  T T  T    
+    T  T TTTT TTTT T  T T  T    
+IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
+ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
+                                
+                                
+ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ

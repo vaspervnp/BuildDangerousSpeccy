@@ -1,0 +1,36 @@
+; The siesta (siesta.asm): everyone asleep, until it's over or a trap goes off.
+poke calls_enabled 0
+poke siestas_enabled 2     ; even at the airport
+run 5
+run 1 fire                      ; title: start
+run 3
+run 1 fire                      ; skip the intro
+until game_state 0 -
+run 1
+goto 0 6 20 right
+poke ts_room 0
+poke ts_arrive 2
+until ts_on 1 - 10
+pokew siesta_timer 2
+run 4
+expect siesta 1
+run 25
+shot siesta
+print ts_x
+goto 0 23 20 right ; straight past Tasha, fast asleep
+run 100
+expect siesta 1
+expect ts_on 1
+expect energy 16
+until siesta 0 - 400            ; 8 seconds
+
+goto 0 6 20 left
+pokew siesta_timer 2
+run 4
+expect siesta 1
+run 1 fire                      ; bang
+expect siesta 0
+until pl_state 0 - 300
+run 20
+expect energy 14
+shot siesta_woke

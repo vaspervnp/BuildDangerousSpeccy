@@ -1,0 +1,28 @@
+; The Avalanche - the slope (upper station, west). Nobody has ever seen her stop.
+                                
+    *                        ** 
+                       o     *  
+  *                       *     
+      *                    *    
+ *      Λ              *        
+     *  Π                       
+   """"""""U""       *          
+            U              **   
+       *     U         *        
+            * U   *    *        
+*              U    *  *        
+          *     U  *   Λ      Λ 
+                *U     Π      Π 
+        /""""""""""N""""""""""""
+       /            N           
+      /              N          
+     /                N         
+    /                  N        
+ Λ /     Λ Λ   θ        N  Λ Λ  
+ Π/      Π Π   φ         N Π Π  
+"""""""""""""/""""""""""""""""""
+############/###################
+hazard catapult 3 6
+hazard cut 26 13
+nephew 15 26 20
+tasha 21 28 13

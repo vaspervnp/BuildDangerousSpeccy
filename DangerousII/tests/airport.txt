@@ -1,0 +1,37 @@
+; A look round: the title and the intro in both languages, and getting into the airport.
+poke calls_enabled 0
+poke nephew_enabled 0
+poke workers_enabled 0
+poke tasha_enabled 0
+run 10
+shot title
+run 1 lang
+run 5
+expect lang 1
+shot title_gr
+run 1 lang
+run 2
+run 1 fire                      ; start
+run 60
+shot intro_1
+run 70
+shot intro_2
+run 110
+shot intro_3
+until game_state 0 - 1500
+run 5
+shot checkin
+expect alibi 0
+expect hint_row 0
+goto 0 6 20 right
+run 12
+expect hint_row 2
+expect hint_kind 1
+expect sense_on 1
+shot hint_trap
+run 1 fire                      ; its own words for it: "just charging"
+run 30
+shot charging
+until pl_state 0 - 300
+run 25
+expect energy 16

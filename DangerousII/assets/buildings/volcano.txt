@@ -1,0 +1,36 @@
+; The Grand Volcano - a five-star hotel in a volcano: two levels, eight rooms, the finale.
+; Earthquakes (src/roll.asm), lava (src/player.asm), the conga; the policies are under the bar,
+; and there is no door: the way out is the cork (src/finale.asm).
+;   vo_suite  vo_hall  vo_grill  vo_crater   (upper)
+;   vo_lobby  vo_spa   vo_bar    vo_boiler   (lower)
+room vo_lobby   right=vo_spa                     up=vo_suite
+room vo_spa     left=vo_lobby  right=vo_bar
+room vo_bar     left=vo_spa    right=vo_boiler
+room vo_boiler  left=vo_bar                      up=vo_crater
+room vo_suite   right=vo_hall                    down=vo_lobby
+room vo_hall    left=vo_suite  right=vo_grill
+room vo_grill   left=vo_hall   right=vo_crater
+room vo_crater  left=vo_grill                    down=vo_boiler
+start vo_lobby 2 20
+clock 400
+misses_ok 2
+music volcano
+sign BLD_VO_SIGN
+intro BLD_VO_1 BLD_VO_2 BLD_VO_3 BLD_VO_4
+outdoor outdoor_volcano
+volcano
+conga
+palette red
+calls 3
+caption electric CAP_VO_ZAP
+caption bite CAP_VO_BITE
+caption drown CAP_VO_DROWN
+caption head CAP_VO_HEAD
+caption cut CAP_VO_CUT
+caption impale CAP_VO_IMPALE
+caption squash CAP_VO_SQUASH
+caption fire CAP_VO_FIRE
+caption ice CAP_VO_ICE
+caption poison CAP_VO_POISON
+caption suck CAP_VO_SUCK
+caption catapult CAP_VO_CATAPULT

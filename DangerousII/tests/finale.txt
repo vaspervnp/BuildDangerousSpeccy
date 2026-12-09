@@ -1,0 +1,82 @@
+; The finale (finale.asm): the tour, the wedding, the twist, both ways it can end for Don
+; Mustachio, the dance, and Monday morning.
+pokew campaign_single+1 bld_volcano
+pokew boot_campaign campaign_single
+run 5
+run 1 fire
+run 3
+run 1 fire
+until game_state 0 -
+poke lakis_hurt 3
+poke evidence 12                ; he has the policies
+poke pl_state 2                 ; out of the crater
+run 3
+expect fin_step 1
+run 80
+shot fin_volcano
+until fin_step 2 -
+run 60
+shot fin_ski
+until fin_step 6 -
+run 70
+shot fin_airport
+run 1 fire                      ; Fire doesn't skip it
+run 2
+expect fin_step 6
+until fin_step 7 -
+expect bld_attr 66
+run 120
+shot fin_late
+until scene_wait 118 - 4000
+run 2
+shot fin_face
+until scene_wait 148 - 400
+shot fin_smile
+until fin_step 8 - 400
+until scene_mode 2 - 1500
+run 30
+shot fin_moustache
+until scene_mode 0 - 400
+until scene_mode 2 - 1500
+run 40
+shot fin_eternia
+until fin_step 9 - 3000         ; not a miss: he dances
+run 100
+shot fin_dance
+until game_state 1 - 3000
+expect fin_step 0
+run 5
+shot fin_results
+run 1 fire
+until game_state 5 -
+run 320
+expect str_page 0
+shot fin_monday
+run 1 fire
+run 5
+expect game_state 4
+
+; --- again, in Greek, without the policies, and with a miss
+run 1 lang
+run 1 fire
+run 3
+run 1 fire
+until game_state 0 -
+expect evidence 0
+expect total_misses 0
+run 1 mark
+run 2
+expect total_misses 1
+poke pl_state 2
+until fin_step 7 - 2000
+run 300
+shot fin_vows_gr
+until fin_step 8 - 4000
+until scene_mode 2 - 1500
+run 20
+shot fin_away_gr
+until game_state 1 - 3000       ; no dance
+run 5
+run 1 fire
+run 320
+shot fin_monday_gr

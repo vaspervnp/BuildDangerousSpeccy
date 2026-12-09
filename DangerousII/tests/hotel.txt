@@ -1,0 +1,100 @@
+; The All In Hotel: the conga line (conga.asm), the timeshare, the water slides.
+poke calls_enabled 0
+poke nephew_enabled 0
+poke workers_enabled 0
+poke tasha_enabled 0
+poke siestas_enabled 0
+pokew campaign_single+1 bld_hotel
+pokew boot_campaign campaign_single
+run 5
+run 1 fire                      ; title: start
+run 230
+shot hotel_intro
+run 2
+run 1 fire
+until game_state 0 - 1500
+run 2
+print cg_timer 2                ; (running already)
+
+; --- caught: along the floor and into the buffet
+goto 0 22 20 right
+pokew cg_timer 1
+run 2
+expect cg_on 1
+run 70
+shot conga_coming
+until cg_on 2 - 10
+until pl_state 5 - 400
+run 12
+shot conga
+until pl_state 0 - 400
+expect cur_room 1
+expect pl_x 0
+expect cg_on 0
+
+; --- over the top of them
+goto 1 23 20 right
+pokew cg_timer 1
+until cg_on 2 - 100
+until cg_x 18 - 400
+run 4 up+left
+run 45 left
+expect pl_state 0
+run 4
+shot conga_jumped
+until cg_on 0 - 400             ; gone, at the far wall
+expect pl_state 0
+
+; --- caught, and dropped at the wall
+goto 1 23 20 right
+pokew cg_timer 1
+until cg_on 2 - 100
+until pl_state 5 - 400
+until pl_state 0 - 400
+expect cur_room 1
+expect pl_x 29
+expect cg_on 0
+
+; --- not on a floor that stops halfway
+poke pl_x 27
+poke pl_y 6
+goto 3 18 20 up 600 ; up to the spa
+poke pl_x 3 ; the jacuzzi's floor
+poke pl_y 13
+run 10
+pokew cg_timer 1
+run 3
+expect cg_on 0
+goto 2 30 13 left ; (the corridor's is a whole one)
+run 2
+pokew cg_timer 1
+run 3
+expect cg_on 1
+poke cg_on 0
+pokew cg_timer 9000
+
+; --- the timeshare
+poke pl_x 11 ; down the stairs to the lobby
+poke pl_y 20
+until cur_room 0 down 600
+poke pl_x 26
+poke pl_y 13
+run 10
+run 5
+expect sense_on 1               ; it feels just like a trap
+expect hint_row 0
+shot share
+pokew cg_timer 0
+run 1 fire
+print clock_hi 2
+expect pl_state 1
+run 300
+shot share_2
+run 250
+shot share_3
+until pl_state 0 - 200
+print clock_hi 2                ; thirteen seconds later
+run 20
+expect alibi 1                  ; it was worth it
+expect energy 16
+shot share_gift

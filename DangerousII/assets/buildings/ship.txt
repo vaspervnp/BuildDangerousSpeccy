@@ -1,0 +1,25 @@
+; The Unsinkable II - a cruise ship: three sections, six decks, six rooms; one of every trap.
+; It rolls (src/roll.asm). Nobody talks about the Unsinkable I.
+;   sh_bridge  sh_pool    sh_bar        (upper decks)
+;   sh_cabins  sh_engine  sh_theatre    (lower decks)
+room sh_cabins   right=sh_engine                    up=sh_bridge
+room sh_engine   left=sh_cabins   right=sh_theatre  up=sh_pool
+room sh_theatre  left=sh_engine                     up=sh_bar
+room sh_bridge   right=sh_pool                      down=sh_cabins
+room sh_pool     left=sh_bridge   right=sh_bar      down=sh_engine
+room sh_bar      left=sh_pool                       down=sh_theatre
+start sh_cabins 2 20
+clock 300
+misses_ok 2
+music ship
+sign BLD_SH_SIGN
+intro BLD_SH_1 BLD_SH_2 BLD_SH_3 BLD_SH_4
+outdoor outdoor_ship
+rolls
+palette cyan
+calls 3
+caption electric CAP_SH_ZAP
+caption squash CAP_SH_SQUASH
+caption cut CAP_SH_CUT
+caption bite CAP_SH_BITE
+caption ice CAP_SH_ICE

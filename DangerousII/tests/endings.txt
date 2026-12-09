@@ -1,0 +1,111 @@
+; How it can end, at the airport: out of hats, out of time, and all the stops there are, one after another.
+poke calls_enabled 0
+poke nephew_enabled 0
+poke workers_enabled 0
+poke tasha_enabled 0
+poke siestas_enabled 0
+run 5
+run 1 fire
+run 3
+run 1 fire
+until game_state 0 -
+poke energy 0                   ; Tasha has had enough
+run 2
+expect outcome 3
+until game_state 3 - 10
+run 160
+shot outro_hats
+until game_state 1 - 1500
+shot results_hats
+run 1 fire
+run 5
+expect game_state 5
+shot over_hats
+run 1 fire
+run 5
+expect game_state 4
+
+run 1 fire                      ; again, in Greek
+poke lang 1
+run 3
+run 1 fire
+until game_state 0 -
+expect energy 16
+pokew clock_hi #0100            ; the glass is down to its last second
+until game_state 3 - 100
+expect outcome 2
+run 100
+shot outro_time_gr
+until game_state 1 - 2500
+run 1 fire
+run 5
+expect game_state 5
+shot over_time_gr
+run 1 fire
+run 5
+
+poke lang 0
+pokew boot_campaign campaign_main   ; on to the ship, and so on
+run 1 fire
+run 3
+run 1 fire
+until game_state 0 -
+poke alibi 2
+poke pl_state 2                 ; out through the door, say
+run 2
+expect outcome 0
+run 60
+shot outro_win
+run 1 fire
+until game_state 1 - 100
+run 2
+run 1 fire
+run 3
+expect camp_index 1
+expect alibi 0                  ; it melted
+run 2
+run 1 fire
+until game_state 0 -
+poke pl_state 2
+run 5
+run 1 fire
+until game_state 1 - 100
+run 2
+run 1 fire
+run 5
+expect camp_index 2             ; and the hotel
+run 1 fire
+until game_state 0 -
+poke pl_state 2
+run 5
+run 1 fire
+until game_state 1 - 100
+run 2
+run 1 fire
+run 5
+expect camp_index 3             ; and the tomb
+run 1 fire
+until game_state 0 -
+poke pl_state 2
+run 5
+run 1 fire
+until game_state 1 - 100
+run 2
+run 1 fire
+run 5
+expect camp_index 4             ; and the snow
+run 1 fire
+until game_state 0 -
+poke pl_state 2
+run 5
+run 1 fire
+until game_state 1 - 100
+run 2
+run 1 fire
+run 5
+expect camp_index 5             ; and the volcano: the last (tests/finale.txt)
+run 1 fire
+until game_state 0 -
+poke pl_state 2
+run 5
+expect fin_step 1

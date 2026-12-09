@@ -1,0 +1,5 @@
+; Test building: one room with one of each hazard type.
+room gallery
+start gallery 1 20
+sign BLD_AP_SIGN
+intro BLD_AP_WELCOME INTRO_2 INTRO_3 INTRO_4

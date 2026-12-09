@@ -1,0 +1,15 @@
+; Lower Nowhere International Airport - the tutorial. One flight a year, delayed.
+;   ap_customs  ap_gate      (3rd-5th floor)
+;   ap_checkin  ap_duty      (ground-2nd floor)
+room ap_checkin  right=ap_duty    up=ap_customs
+room ap_duty     left=ap_checkin  up=ap_gate
+room ap_customs  right=ap_gate    down=ap_checkin
+room ap_gate     left=ap_customs  down=ap_duty
+start ap_checkin 2 20
+clock 320
+misses_ok 2
+sign BLD_AP_SIGN
+intro BLD_AP_WELCOME INTRO_2 INTRO_3 INTRO_4
+calls 2
+caption electric CAP_AP_ZAP
+caption bite CAP_AP_BITE

@@ -20,8 +20,10 @@ Script lines (';' starts a comment):
   goto <room> <x> <y> [keys] [max]    hold keys until Thanos is in that room at x, y
                                 (cur_room, pl_x, pl_y); fails after max frames (default 1000)
   print <addr> [count]          print bytes (hex), e.g. the clock left at the end of a run
+  psg <reg> <volume>            assert a sound voice's volume, e.g. 0: silent
   psgon <reg>                   assert a sound voice is playing: 8 the events' (voice 0),
-                                9 the small things' (voice 1); on a 128K its AY volume too
+                                9 the small things' (voice 1), 10 the music's (voice 2, Relax
+                                Dangerous); on a 128K its AY volume too
 
 A game loop is one pass from wait_vbl to wait_vbl, as on the CPC: the first arrival there
 is the end of the boot, not a loop.
@@ -35,7 +37,7 @@ the sound when --wav is given too. Needs ffmpeg.
 
 <addr> is SYMBOL, SYMBOL+N, or *SYMBOL+N (N bytes past the pointer stored at SYMBOL).
 
-Keys: up down left right fire mark lang esc (Q A O P, SPACE, M, L, H) and jup jdown jleft
+Keys: up down left right fire mark lang esc music (Q A O P, SPACE, M, L, H, S) and jup jdown jleft
 jright jfire1 jfire2 (the Kempston).
 """
 import argparse
@@ -52,7 +54,7 @@ SLICE_T = 64
 # half-row (port #FE address bit), bit
 KEYS = {
     'up': (2, 0), 'down': (1, 0), 'left': (5, 1), 'right': (5, 0),
-    'fire': (7, 0), 'mark': (7, 2), 'lang': (6, 1), 'esc': (6, 4),
+    'fire': (7, 0), 'mark': (7, 2), 'lang': (6, 1), 'esc': (6, 4), 'music': (1, 1),
 }
 KEMPSTON = {'jright': 1, 'jleft': 2, 'jdown': 4, 'jup': 8, 'jfire1': 16, 'jfire2': 32}
 
@@ -434,15 +436,21 @@ def run_steps(zx, steps, syms, args):
                 zx.failures += 1
                 print(f"FAIL {' '.join(st)}: got {[zx.peek(a) for a in addrs]} after {n} frames")
                 break               # the rest of a route makes no sense from the wrong place
-        elif cmd == 'psgon':
+        elif cmd in ('psgon', 'psg'):
             reg = int(st[1])
-            voice = syms['SND_VOICE0' if reg == 8 else 'SND_VOICE1']
+            voice = syms[{8: 'SND_VOICE0', 9: 'SND_VOICE1', 10: 'SND_VOICE2'}[reg]]
             got = zx.peek(voice + syms['V_VOL']) if 'V_VOL' in syms else zx.peek(voice + 7)
-            ok = got != 0
-            if args.model == '128':
-                ok = ok and (zx.ay[reg] & 15) != 0
+            if cmd == 'psg':            # the voice's volume (on a 128K, the AY's too) is this
+                ok = got == int(st[2])
+                if args.model == '128':
+                    ok = ok and (zx.ay[reg] & 15) == int(st[2])
+            else:
+                ok = got != 0
+                if args.model == '128':
+                    ok = ok and (zx.ay[reg] & 15) != 0
             zx.failures += not ok
-            print(f"{'ok  ' if ok else 'FAIL'} sound {reg} = {got} (expected sound)")
+            print(f"{'ok  ' if ok else 'FAIL'} sound {reg} = {got} (expected "
+                  f"{st[2] if cmd == 'psg' else 'sound'})")
         elif cmd == 'print':
             addr = zx.resolve(st[1], syms)
             count = int(st[2]) if len(st) > 2 else 1

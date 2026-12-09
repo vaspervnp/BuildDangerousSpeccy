@@ -1,0 +1,38 @@
+; Every trap, mid-gag (the gallery room: one of each).
+poke calls_enabled 0
+poke nephew_enabled 0
+poke workers_enabled 0
+poke tasha_enabled 0
+poke siestas_enabled 0
+pokew boot_campaign campaign_gallery
+run 5
+run 1 fire
+run 3
+run 1 fire
+until game_state 0 -
+run 3
+shot gallery
+goto 0 3 20 right
+run 1 fire
+expect pl_state 1
+run 70
+shot gag_bite
+until pl_state 0 - 400
+goto 0 6 20 right
+run 1 fire
+expect pl_state 1
+run 60
+shot gag_drown
+until pl_state 0 - 400
+goto 0 12 20 right
+run 1 fire
+expect pl_state 1
+run 60
+shot gag_head
+until pl_state 0 - 400
+goto 0 18 20 right
+run 1 fire
+expect pl_state 1
+run 60
+shot gag_cut
+until pl_state 0 - 400

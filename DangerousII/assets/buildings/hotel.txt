@@ -1,0 +1,20 @@
+; The All In Hotel - two wings, nine floors, six rooms; one of every trap. Everything is
+; included. There's a conga line (src/conga.asm), and a timeshare presentation or two.
+;   ho_roof    ho_slides    (6th-8th floor)
+;   ho_rooms   ho_spa       (3rd-5th)
+;   ho_lobby   ho_buffet    (ground-2nd)
+room ho_lobby    right=ho_buffet   up=ho_rooms
+room ho_buffet   left=ho_lobby     up=ho_spa
+room ho_rooms    right=ho_spa      up=ho_roof    down=ho_lobby
+room ho_spa      left=ho_rooms     up=ho_slides  down=ho_buffet
+room ho_roof     right=ho_slides   down=ho_rooms
+room ho_slides   left=ho_roof      down=ho_spa
+start ho_lobby 2 20
+clock 300
+misses_ok 2
+music hotel
+sign BLD_HO_SIGN
+intro BLD_HO_1 BLD_HO_2 BLD_HO_3 BLD_HO_4
+conga
+palette green
+calls 3

@@ -1,0 +1,33 @@
+; The Avalanche - a ski resort: two stations, one above the other, six rooms; one of every
+; trap. Ice, Mrs Eternia on skis (src/conga.asm), and every trap starts an avalanche
+; (src/roll.asm).
+;   av_slope   av_cable  av_summit   (upper station)
+;   av_chalet  av_sauna  av_rink     (lower)
+room av_chalet  right=av_sauna                  up=av_slope
+room av_sauna   left=av_chalet  right=av_rink
+room av_rink    left=av_sauna                   up=av_summit
+room av_slope   right=av_cable                  down=av_chalet
+room av_cable   left=av_slope   right=av_summit
+room av_summit  left=av_cable                   down=av_rink
+start av_chalet 2 20
+clock 300
+misses_ok 2
+music ski
+sign BLD_AV_SIGN
+intro BLD_AV_1 BLD_AV_2 BLD_AV_3 BLD_AV_4
+outdoor outdoor_ski
+skis
+palette paleblue
+calls 3
+caption electric CAP_AV_ZAP
+caption bite CAP_AV_BITE
+caption drown CAP_AV_DROWN
+caption head CAP_AV_HEAD
+caption impale CAP_AV_IMPALE
+caption squash CAP_AV_SQUASH
+caption fire CAP_AV_FIRE
+caption ice CAP_AV_ICE
+caption poison CAP_AV_POISON
+caption suck CAP_AV_SUCK
+caption cut CAP_AV_CUT
+caption catapult CAP_AV_CATAPULT

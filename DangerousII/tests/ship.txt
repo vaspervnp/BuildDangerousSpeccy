@@ -1,0 +1,106 @@
+; The Unsinkable II: the quay, the ship's roll (roll.asm), and Don Mustachio in the theatre.
+poke calls_enabled 0
+poke nephew_enabled 0
+poke tasha_enabled 0
+poke siestas_enabled 0
+pokew campaign_single+1 bld_ship
+pokew boot_campaign campaign_single
+run 5
+run 1 fire                      ; title: start
+run 100
+shot ship_intro
+run 220
+shot ship_intro_tasha
+until game_state 0 - 1500
+run 2
+expect roll_dir 0
+goto 0 10 20 right
+
+; --- to starboard: all the floors run right
+poke energy 16
+poke roll_dir 64
+pokew roll_timer 199
+run 18
+expect pl_x 12 ; standing still: sliding
+run 60
+shot ship_roll
+goto 0 15 20 left ; uphill: slow, but it can be done
+poke pl_wait 0
+run 4 down                      ; holding on
+expect pl_duck 1
+run 20 down
+expect pl_x 15
+poke pj_on 0
+poke energy 16
+until roll_dir 0 - 300          ; on an even keel again
+print pl_x
+poke roll_timer+1 8             ; (none on its own for now)
+run 60
+expect roll_dir 0
+
+; --- off its own bat: the first time it says what to do; something comes loose
+pokew roll_timer 1
+run 2
+shot ship_roll_hint
+expect roll_seen 1
+poke roll_dir 0
+pokew roll_timer 9000
+poke pj_on 0
+run 10
+goto 0 24 20 right
+poke roll_dir 64
+pokew roll_timer 171
+run 4 down
+expect pj_on 1
+expect pj_gfx 42
+expect pj_row 21
+run 30 down
+shot ship_loose
+until pj_on 0 down 300          ; ducking is no use: it's at the feet
+expect energy 15
+run 40 down
+
+; --- jumping it
+poke roll_dir 0
+pokew roll_timer 9000
+goto 0 28 20 right
+poke roll_dir 64
+pokew roll_timer 171
+run 2 down
+expect pj_on 1
+until pj_x 25 down 400
+run 8 up
+poke roll_dir 0
+pokew roll_timer 9000
+run 60
+expect energy 15
+expect pj_on 0
+poke energy 16
+
+; --- sliding right out of the room
+goto 1 0 20 right
+run 20
+poke roll_dir 128
+pokew roll_timer 150
+goto 0 30 20 -
+poke roll_dir 0
+pokew roll_timer 9000
+
+; --- Don Mustachio, on stage, puts the magician's act back
+goto 1 0 20 right
+goto 2 0 20 right 2000
+goto 2 19 20 right
+goto 2 21 18 up
+goto 2 25 18 right
+run 2
+run 1 fire
+until pl_state 0 - 400
+expect energy 16                ; (Tasha isn't about)
+expect *room_hazards+4 1        ; made safe...
+poke pj_on 0
+shot ship_stage
+goto 2 27 18 right
+goto 2 20 18 left 2000
+until *room_hazards+4 0 - 1500  ; ...but it's traditional
+run 10
+shot ship_rearm

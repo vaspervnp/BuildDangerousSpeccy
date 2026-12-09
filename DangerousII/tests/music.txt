@@ -1,0 +1,40 @@
+; The music (music.asm): on the title, under the effects, off and on, quiet when it should be.
+poke calls_enabled 0
+poke nephew_enabled 0
+poke workers_enabled 0
+poke tasha_enabled 0
+poke siestas_enabled 0
+run 10
+psgon 10                        ; channel C: the tune
+run 100
+psgon 10
+run 2 music                     ; S: off
+run 2
+psg 10 0
+psg 8 0
+run 2 music                     ; and on
+run 3
+psgon 10
+run 1 fire
+run 3
+run 1 fire
+until game_state 0 -
+expect bld_tune 1
+run 30
+psgon 10
+run 1 esc                       ; paused: not a sound
+run 3
+psg 10 0
+psg 9 0
+run 1 esc
+run 10
+psgon 10
+poke siesta 1                   ; nor in quiet hours
+run 3
+psg 10 0
+poke siesta 0
+run 5
+psgon 10
+poke pl_state 2                 ; nor once he's out
+run 5
+psg 10 0

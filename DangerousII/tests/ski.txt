@@ -1,0 +1,87 @@
+; The Avalanche: ice, Mrs Eternia on skis (conga.asm), and the snow a trap brings down (roll.asm).
+poke calls_enabled 0
+poke nephew_enabled 0
+poke workers_enabled 0
+poke tasha_enabled 0
+poke siestas_enabled 0
+pokew campaign_single+1 bld_ski
+pokew boot_campaign campaign_single
+poke bld_ski+1 2                ; straight to the rink
+run 5
+run 1 fire                      ; title: start
+run 240
+shot ski_intro
+run 1 fire
+until game_state 0 - 1500
+pokew cg_timer 9000
+expect cur_room 2
+
+; --- ice
+run 25 right
+expect pl_x 7
+run 30
+expect pl_x 11  ; he goes on a bit
+run 25 left
+run 10 down                     ; hold down to stop
+expect pl_x 6
+run 30
+expect pl_slip 0
+poke pl_y 6 ; on a floor of boards, he stops
+run 10
+run 25 left
+run 30
+expect pl_x 1
+
+; --- Mrs Eternia
+poke pl_x 5
+poke pl_y 20
+run 5
+pokew cg_timer 1
+run 3
+expect cg_on 1
+run 60
+shot skis_coming
+until cg_on 2 - 50
+until cg_x 10 - 200
+shot skis
+until energy 15 - 100
+run 20
+shot skis_hit
+expect pl_state 0               ; she doesn't stop
+until cg_on 0 - 200
+expect energy 15
+poke energy 16
+run 60
+poke pl_x 4
+run 5
+pokew cg_timer 1                ; over the top of her
+until cg_on 2 - 100
+until cg_x 9 - 200
+run 30 up
+run 20
+expect energy 16
+until cg_on 0 - 200
+expect energy 16
+
+; --- a trap goes off: an avalanche
+pokew cg_timer 9000
+poke pl_x 25
+run 5
+run 1 fire
+expect pl_state 1
+until pl_state 0 - 400
+expect pj_on 1
+run 12
+shot avalanche
+until energy 15 - 300           ; it's a snowball, with a mind of its own
+run 60
+expect pj_on 0
+
+; --- picking something up is quiet
+poke energy 16
+poke pl_x 2
+poke pl_y 6
+run 5
+run 1 fire                      ; the timeshare
+until pl_state 0 - 900
+expect pj_on 0

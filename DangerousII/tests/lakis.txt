@@ -1,0 +1,41 @@
+; Lakis on the phone (phone.asm): the right answer, the wrong one (a bandage), and both
+; languages.
+poke nephew_enabled 0
+poke workers_enabled 0
+poke tasha_enabled 0
+poke siestas_enabled 0
+run 5
+run 1 fire                      ; title: start
+run 3
+run 1 fire                      ; skip the intro
+until game_state 0 -
+run 1
+expect lakis_hurt 0
+pokew bld_elapsed 60            ; time for a call
+until pl_state 3 - 100
+until call_state 3 - 400
+shot lakis_q1
+run 1 fire                      ; the top answer: right, in this one
+until pl_state 0 - 600
+expect lakis_hurt 0
+expect call_happy 1
+
+pokew bld_elapsed 200           ; the next
+until pl_state 3 - 100
+until call_state 3 - 400
+run 1 fire                      ; the top answer: wrong, in this one
+run 30
+expect lakis_hurt 1
+shot lakis_bandage
+until pl_state 0 - 900
+expect call_happy 0
+
+poke lakis_hurt 4               ; the state of him by the end
+poke call_next 1
+poke lang 1
+until pl_state 3 - 100
+until call_state 3 - 400
+shot lakis_gr
+run 1 down
+run 1 fire
+until pl_state 0 - 900

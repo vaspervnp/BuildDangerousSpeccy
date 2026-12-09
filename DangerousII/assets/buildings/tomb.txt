@@ -1,0 +1,34 @@
+; The Pharaoh's Tomb - two wings, from the desert down, six rooms; one of every trap. The
+; Pharaoh's own are safe: Thanos passed them himself, in 1374 BC. The gift shop isn't.
+; It's cursed (src/curse.asm). The way out is through the gift shop.
+;   to_gate    to_shop       (ground level, and two below)
+;   to_hall    to_gallery
+;   to_burial  to_treasure   (deepest)
+room to_gate      right=to_shop                     down=to_hall
+room to_shop      left=to_gate                      down=to_gallery
+room to_hall      right=to_gallery   up=to_gate     down=to_burial
+room to_gallery   left=to_hall       up=to_shop     down=to_treasure
+room to_burial    right=to_treasure  up=to_hall
+room to_treasure  left=to_burial     up=to_gallery
+start to_gate 2 6
+clock 300
+misses_ok 2
+music tomb
+sign BLD_TO_SIGN
+intro BLD_TO_1 BLD_TO_2 BLD_TO_3 BLD_TO_4
+outdoor outdoor_tomb
+curse
+palette sand
+calls 3
+caption electric CAP_TO_ZAP
+caption bite CAP_TO_BITE
+caption drown CAP_TO_DROWN
+caption head CAP_TO_HEAD
+caption impale CAP_TO_IMPALE
+caption squash CAP_TO_SQUASH
+caption fire CAP_TO_FIRE
+caption ice CAP_TO_ICE
+caption poison CAP_TO_POISON
+caption suck CAP_TO_SUCK
+caption cut CAP_TO_CUT
+caption catapult CAP_TO_CATAPULT

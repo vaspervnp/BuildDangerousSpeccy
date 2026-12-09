@@ -1,0 +1,25 @@
+; Outdoor scene shared by every stop: evening, the welcome drink. The name is printed on
+; screen row 5 (the dark band); actors are placed by src/scene.asm.
+                                
+                    *       o   
+      ####################      
+      #                  #      
+      ####################      
+*     #ww.ww.ww..ww.ww.ww#      
+      #ww.ww.ww..ww.ww.ww#      
+      ####################     *
+      #w.ww.ww.CC.ww.ww.w#      
+      #w.ww.ww....ww.ww.w#      
+      ####################      
+      #G.w.G.w....w.G.w.G#  *   
+  *   #..w...w....w...w..#      
+      ####################      
+      ####################      
+      ####################      
+      ##w.w.w######w.w.w##      
+      ##w.w.w######w.w.w##      
+      #########DD#########      
+$    $#########rr##=====##   p $
+================================
+################################
+################################

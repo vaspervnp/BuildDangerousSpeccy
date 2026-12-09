@@ -1,0 +1,88 @@
+; Tasha (tasha.asm): she wanders from room to room; seeing Thanos set a trap off costs a
+; hat, unless he has an ice cream, or is behind her back, or on another floor.
+; The airport: check-in's live socket at 13,21 is on her floor there (24-37, ground floor).
+
+poke calls_enabled 0
+poke nephew_enabled 0
+poke workers_enabled 0
+run 5
+run 1 fire                      ; title: start
+run 3
+run 1 fire                      ; skip the intro
+until game_state 0 -
+run 1
+expect ts_on 0                  ; she's in the last room
+expect ts_room 3
+expect energy 16
+
+; --- she walks in: flip-flops first, then Tasha, looking his way
+poke ts_room 1
+pokew ts_timer 1
+poke ts_seen 0
+poke ts_room 0                  ; (she has decided on this one)
+poke ts_arrive 75
+pokew ts_timer 2000
+run 32
+expect ts_on 0
+psgon 9                         ; flip, flop (voice 1: channel B)
+until ts_on 1 - 100
+expect ts_dir 1                 ; he's on the left: she comes in at the far right, facing left
+expect ts_x 30
+run 20
+shot tasha_in
+
+; --- caught: she's looking straight at him
+goto 0 6 20 right
+run 2
+run 1 fire
+expect pl_state 1
+expect energy 16                ; nothing yet: she waits until he's up
+until pl_state 0 - 300
+run 25
+expect energy 14
+expect ts_pose 34
+shot tasha_caught
+until ts_pose 0 - 100
+
+; --- with an ice cream: she's delighted
+poke *room_hazards+4 0          ; the socket, live again
+poke alibi 1
+until ts_dir 1 - 500            ; facing his way
+run 1 fire
+until pl_state 0 - 300
+run 25
+expect energy 14
+expect alibi 0
+shot tasha_alibi
+
+; --- behind her back: never happened
+poke *room_hazards+4 0
+until ts_dir 0 - 500
+run 1 fire
+until pl_state 0 - 300
+run 5
+expect energy 14
+expect vig_after 255
+
+; --- on another floor: she can't see up there
+goto 0 12 20 right
+goto 0 19 13 up
+run 2
+goto 0 10 13 left
+goto 0 5 13 left
+run 1 fire                      ; the press
+expect pl_state 1
+until pl_state 0 - 300
+run 5
+expect energy 14
+
+; --- she goes, and Thanos following her finds her where she went
+pokew ts_timer 1
+run 2
+expect ts_on 0
+run 80
+poke ts_room 1
+goto 1 1 13 right
+run 5
+expect ts_on 1
+shot tasha_duty
